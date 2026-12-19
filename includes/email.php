@@ -67,7 +67,7 @@ function bk_build_email_korisnik( $podaci ) {
         <tr><td style="background:linear-gradient(135deg,' . esc_attr($boja) . ',' . esc_attr($boja) . 'cc);padding:30px 34px;text-align:center">
             <div style="font-size:34px;margin-bottom:7px">🌿</div>
             <h1 style="margin:0;color:#fff;font-size:22px;font-weight:700">Vaša procena cene</h1>
-            <p style="margin:5px 0 0;color:rgba(255,255,255,.75);font-size:13px">Bastovanske usluge · Beograd</p>
+            <p style="margin:5px 0 0;color:rgba(255,255,255,.75);font-size:13px">Baštovanske usluge · Beograd</p>
         </td></tr>
 
         <tr><td style="padding:30px 34px">

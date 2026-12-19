@@ -37,6 +37,13 @@ document.addEventListener("DOMContentLoaded", function () {
   var next1Cart = document.getElementById("bk-next-1-cart");
   var btnDodaj = document.getElementById("bk-btn-dodaj");
   var dodajWrap = document.getElementById("bk-dodaj-wrap");
+  var posaljiLabel = btnIzracunaj.textContent.trim();
+
+  // Bez animiranog skrola ako korisnik traži manje pokreta
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function scrollBehavior() {
+    return reducedMotion.matches ? "instant" : "smooth";
+  }
 
   // ── Progress bar ──────────────────────────────────────────
   function updateProgress(step) {
@@ -85,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
       updateProgress(next);
       if (next === 2) buildStep2Summary();
       if (next === 3) buildReview();
-      wrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+      wrapper.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     }
 
     current.addEventListener("animationend", afterOut, { once: true });
@@ -117,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (el)
             window.scrollTo({
               top: el.getBoundingClientRect().top + window.pageYOffset - 150,
-              behavior: "smooth",
+              behavior: scrollBehavior(),
             });
         }, 80);
       });
@@ -184,7 +191,7 @@ document.addEventListener("DOMContentLoaded", function () {
             window.scrollTo({
               top:
                 target.getBoundingClientRect().top + window.pageYOffset - 150,
-              behavior: "smooth",
+              behavior: scrollBehavior(),
             });
         }, 80);
       });
@@ -324,7 +331,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var cartEl = document.getElementById("bk-cart");
       if (cartEl) {
         var top = cartEl.getBoundingClientRect().top + window.pageYOffset - 120;
-        window.scrollTo({ top: top, behavior: "smooth" });
+        window.scrollTo({ top: top, behavior: scrollBehavior() });
       }
     }, 80);
   });
@@ -410,7 +417,7 @@ document.addEventListener("DOMContentLoaded", function () {
           "</div>" +
           '<button class="bk-cart-remove" data-index="' +
           i +
-          '" aria-label="Ukloni">&#x2715;</button>' +
+          '" aria-label="Uklonite uslugu">&#x2715;</button>' +
           "</div>"
         );
       })
@@ -521,11 +528,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!stanje.usluge_lista.length) { bar.style.display = "none"; return; }
 
     var chips = stanje.usluge_lista.map(function (item) {
-      var usluga = BK_USLUGE.find(function (u) { return u.slug === item.primarna_slug; });
-      var emoji = usluga ? usluga.emoji : "";
       var tekst = escHtml(item.primarna_naziv + " \u203a " + item.podusluga.naziv);
       return '<span class="bk-s2-chip">' +
-        (emoji ? '<span class="bk-s2-chip-emoji">' + emoji + "</span>" : "") +
         "<span>" + tekst + "</span>" +
         "</span>";
     }).join("");
@@ -825,7 +829,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (fin.cena_rsd <= minTotal || fin.tip === "dogovor") {
       bdHTML +=
         '<div class="bk-breakdown-item bk-bd-min">' +
-        '<span class="name">⚠️ Minimalna cena</span>' +
+        '<span class="name">Minimalna cena</span>' +
         '<span class="meta"></span>' +
         '<span class="price">' +
         fmtRsd(minTotal) +
@@ -834,7 +838,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (fin.capApplied) {
       bdHTML +=
         '<div class="bk-breakdown-item bk-bd-napomena">' +
-        '<span class="name">ℹ️ Cena može da varira u odnosu na stanje terena</span>' +
+        '<span class="name">Cena može da varira u odnosu na stanje terena</span>' +
         '<span class="meta"></span><span class="price"></span></div>';
     }
     bd.innerHTML = bdHTML;
@@ -846,9 +850,9 @@ document.addEventListener("DOMContentLoaded", function () {
       tags.push(item.podusluga.naziv);
     });
     tags.push(stanje.ugovor_naziv, stanje.hitnost_naziv);
-    if (fin.tip === "dogovor") tags.push("🤝 Po dogovoru");
+    if (fin.tip === "dogovor") tags.push("Po dogovoru");
     if (fin.cena_rsd <= minTotal)
-      tags.push("⚠️ Min. cena " + fmtRsd(minTotal) + " RSD");
+      tags.push("Min. cena " + fmtRsd(minTotal) + " RSD");
 
     document.getElementById("result-tags").innerHTML = tags
       .map(function (t) {
@@ -857,7 +861,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .join("");
 
     resultEl.style.display = "block";
-    resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    resultEl.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
 
     // ── AJAX ──────────────────────────────────────────────
     btnIzracunaj.disabled = true;
@@ -897,7 +901,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function posaljiEmail(data) {
     var statusEl = document.getElementById("bk-send-status");
     statusEl.className = "bk-send-status sending";
-    statusEl.textContent = "⏳ Šaljemo procenu na " + data.email + "...";
+    statusEl.textContent = "Šaljemo procenu na " + data.email + "...";
 
     var fd = new FormData();
     fd.append("action", "bk_posalji_email");
@@ -920,25 +924,25 @@ document.addEventListener("DOMContentLoaded", function () {
         var statusEl = document.getElementById("bk-send-status");
         if (res.success) {
           statusEl.className = "bk-send-status success";
-          statusEl.textContent = "✅ Procena je poslata na " + data.email;
+          statusEl.textContent = "Procena je poslata na " + data.email;
         } else {
-          var msg = "⚠️ Greška pri slanju. Pokušajte ponovo.";
+          var msg = "Greška pri slanju. Pokušajte ponovo.";
           if (res.data && res.data.code === "rate_limited") {
-            msg = "⏱ Previše zahteva. Pokušajte ponovo za sat vremena.";
+            msg = "Previše zahteva. Pokušajte ponovo za sat vremena.";
           }
           statusEl.className = "bk-send-status error";
           statusEl.textContent = msg;
         }
         btnIzracunaj.disabled = false;
-        btnIzracunaj.textContent = "Izračunaj i pošalji procenu 📨";
+        btnIzracunaj.textContent = posaljiLabel;
       })
       .catch(function () {
         var statusEl = document.getElementById("bk-send-status");
         statusEl.className = "bk-send-status error";
         statusEl.textContent =
-          "⚠️ Greška pri slanju. Proverite internet konekciju.";
+          "Greška pri slanju. Proverite internet konekciju.";
         btnIzracunaj.disabled = false;
-        btnIzracunaj.textContent = "Izračunaj i pošalji procenu 📨";
+        btnIzracunaj.textContent = posaljiLabel;
       });
   }
 
@@ -981,7 +985,7 @@ document.addEventListener("DOMContentLoaded", function () {
     currentStep = 1;
     updateProgress(1);
 
-    wrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+    wrapper.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   }
 
   document.getElementById("bk-btn-reset").addEventListener("click", function () {
@@ -990,7 +994,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document
     .getElementById("bk-btn-kontakt")
     .addEventListener("click", function () {
-      window.location.href = "tel:+381600000000";
+      window.location.href = "tel:+381668334325";
     });
 
   // ── Init ──────────────────────────────────────────────────

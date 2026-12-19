@@ -78,7 +78,7 @@ function bk_page_emailovi() {
                         <div id="pv-hdr" style="padding:24px 28px;text-align:center">
                             <div style="font-size:30px;margin-bottom:6px">🌿</div>
                             <div style="font-size:20px;font-weight:700;color:#fff">Vaša procena cene</div>
-                            <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:3px">Bastovanske usluge · Beograd</div>
+                            <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:3px">Baštovanske usluge · Beograd</div>
                         </div>
                         <div style="padding:20px 28px">
                             <p id="pv-uvod" style="color:#444;font-size:13px;margin:0 0 14px;line-height:1.6"></p>

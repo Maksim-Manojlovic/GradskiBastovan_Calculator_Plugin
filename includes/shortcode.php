@@ -30,12 +30,6 @@ function bk_shortcode_render() {
     ?>
     <div class="bk-wrapper">
 
-        <div class="bk-hero">
-            <div class="bk-hero-label">Beograd &middot; Online kalkulator</div>
-            <h1>Kalkulator cena<br>bastovanskih usluga</h1>
-            <p>Saznajte okvirnu cenu za vaš zeleni prostor za samo par sekundi</p>
-        </div>
-
         <div class="bk-progress">
             <div class="bk-progress-track">
                 <div class="bk-progress-fill" id="bk-progress-fill"></div>
@@ -63,7 +57,7 @@ function bk_shortcode_render() {
                 <div class="bk-step" id="bk-step-1">
 
                         <div id="bk-cart" style="display:none; margin-bottom:16px">
-                            <div class="bk-cart-header">&#128722; Odabrane usluge <span class="bk-cart-badge" id="bk-cart-badge">0</span></div>
+                            <div class="bk-cart-header"><svg class="bk-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 7H6"/></svg> Odabrane usluge <span class="bk-cart-badge" id="bk-cart-badge">0</span></div>
                             <div class="bk-cart-items"></div>
                             <div class="bk-cart-footer">
                                 <div class="bk-cart-hint">
@@ -77,11 +71,11 @@ function bk_shortcode_render() {
                         </div>
 
                     <div class="bk-section">
-                        <div class="bk-section-title"><span class="bk-icon">&#127807;</span> Odaberite uslugu</div>
+                        <div class="bk-section-title"><svg class="bk-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15Z"/><path d="M4 21c2-5 5-8 10-11"/></svg> Odaberite uslugu</div>
                         <p class="bk-section-desc">Dodajte jednu ili više usluga, pa pređite na detalje</p>
 
                         <div class="bk-services" id="bk-primarne">
-                            <?php $card_i = 0; foreach ( $usluge as $u ) : $card_i++; ?>
+                            <?php foreach ( $usluge as $u ) : ?>
                             <label class="bk-service-card bk-primary-card">
                                 <input type="radio"
                                        name="primarna_usluga"
@@ -90,7 +84,6 @@ function bk_shortcode_render() {
                                 <div class="bk-service-label">
                                     <div class="bk-service-name"><?php echo esc_html( $u['naziv'] ); ?></div>
                                 </div>
-                                <span class="bk-card-num" aria-hidden="true"><?php echo sprintf( '%02d', $card_i ); ?></span>
                                 <div class="bk-service-check">&#10003;</div>
                             </label>
                             <?php endforeach; ?>
@@ -98,7 +91,6 @@ function bk_shortcode_render() {
 
                         <div id="bk-podusluge-wrap" style="display:none; margin-top:18px">
                             <div class="bk-section-title" style="font-size:14px; margin-bottom:8px">
-                                <span class="bk-icon">&#128295;</span>
                                 Izaberite poduslugu:
                                 <span id="bk-primarna-naziv" style="color:#2d6a2d; font-weight:800"></span>
                             </div>
@@ -118,13 +110,13 @@ function bk_shortcode_render() {
 
                         <div id="bk-dodaj-wrap" style="display:none; margin-top:16px">
                             <button class="bk-btn-dodaj" id="bk-btn-dodaj" disabled>
-                                &#43; Dodaj uslugu u listu
+                                &#43; Dodajte uslugu u listu
                             </button>
                         </div>
                     </div>
 
                     <div id="bk-empty-hint" class="bk-empty-hint">
-                        &#128070; Odaberite barem jednu uslugu da biste nastavili
+                        Odaberite barem jednu uslugu da biste nastavili
                     </div>
 
                     <div class="bk-step-nav">
@@ -230,7 +222,7 @@ function bk_shortcode_render() {
                         <div class="bk-panel-sep"></div>
                         <div class="bk-panel-block">
                             <div class="bk-panel-label">Email adresa</div>
-                            <p class="bk-email-desc">Primit&#263;ete detaljnu procenu. Besplatno i bez obaveza.</p>
+                            <p class="bk-email-desc">Primi&#263;ete detaljnu procenu. Besplatno i bez obaveza.</p>
                             <div class="bk-email-wrap">
                                 <input type="email" id="bk-email" class="bk-email-input"
                                        placeholder="vasa@email.com" autocomplete="email">
@@ -253,7 +245,7 @@ function bk_shortcode_render() {
                             <span class="bk-btn-arrow">&#8592;</span> Nazad
                         </button>
                         <button class="bk-btn bk-btn-primary" id="bk-btn-izracunaj" disabled>
-                            Izra&#269;unaj i po&#353;alji procenu
+                            Izra&#269;unajte i po&#353;aljite procenu
                         </button>
                     </div>
 

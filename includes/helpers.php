@@ -313,7 +313,7 @@ function bk_default_opstine() {
 function bk_default_email() {
     return array(
         'boja'         => '#2d6a2d',
-        'subject_k'    => '🌿 Vaša procena cene bastovanskih usluga',
+        'subject_k'    => '🌿 Vaša procena cene baštovanskih usluga',
         'uvod_k'       => 'Hvala što ste koristili naš kalkulator! Evo detaljne procene na osnovu vaših izbora.',
         'napomena_k'   => 'Ovo je okvirna procena. Tačna cena zavisi od stanja terena i specifičnih zahteva.',
         'cta_tekst'    => '📞 Zatražite tačnu ponudu',
