@@ -907,7 +907,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ── AJAX slanje ───────────────────────────────────────────
 
+  var brojObracuna = 0; // reset() ga povećava — odgovor za stari obračun se ne prikazuje
+
   function posaljiEmail(data) {
+    var obracun = brojObracuna;
     var statusEl = document.getElementById("bk-send-status");
     statusEl.className = "bk-send-status sending";
     statusEl.textContent = "Šaljemo procenu na " + data.email + "...";
@@ -930,6 +933,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return r.json();
       })
       .then(function (res) {
+        btnIzracunaj.textContent = posaljiLabel;
+        updateFormState();
+        if (obracun !== brojObracuna) return;
         var statusEl = document.getElementById("bk-send-status");
         if (res.success) {
           statusEl.className = "bk-send-status success";
@@ -942,22 +948,23 @@ document.addEventListener("DOMContentLoaded", function () {
           statusEl.className = "bk-send-status error";
           statusEl.textContent = msg;
         }
-        btnIzracunaj.disabled = false;
-        btnIzracunaj.textContent = posaljiLabel;
       })
       .catch(function () {
+        btnIzracunaj.textContent = posaljiLabel;
+        updateFormState();
+        if (obracun !== brojObracuna) return;
         var statusEl = document.getElementById("bk-send-status");
         statusEl.className = "bk-send-status error";
         statusEl.textContent =
           "Greška pri slanju. Proverite internet konekciju.";
-        btnIzracunaj.disabled = false;
-        btnIzracunaj.textContent = posaljiLabel;
       });
   }
 
   // ── Reset ─────────────────────────────────────────────────
 
+  // Email i telefon ostaju upisani — isti korisnik pravi novi obračun
   function reset() {
+    brojObracuna++;
     resetSelection();
     stanje.usluge_lista = [];
     stanje.opstina_transport = 0;
@@ -985,21 +992,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     document.getElementById("bk-send-status").className = "bk-send-status";
     document.getElementById("bk-send-status").textContent = "";
-    emailInput.value = "";
-    updateEmailState();
-    next1.disabled = true;
+    updateNext1();
 
     document.getElementById("bk-step-" + currentStep).style.display = "none";
     document.getElementById("bk-step-1").style.display = "block";
     currentStep = 1;
     updateProgress(1);
 
+    // Dugme je sada sakriveno — fokus na početak za korisnike tastature
+    document
+      .querySelector('input[name="primarna_usluga"]')
+      .focus({ preventScroll: true });
     wrapper.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   }
 
-  document.getElementById("bk-btn-reset").addEventListener("click", function () {
-    goToStep(1, "backward");
-  });
+  document.getElementById("bk-btn-reset").addEventListener("click", reset);
   document
     .getElementById("bk-btn-kontakt")
     .addEventListener("click", function () {
