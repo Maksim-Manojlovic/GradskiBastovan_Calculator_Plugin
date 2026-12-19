@@ -49,13 +49,29 @@ function bk_email_stavke_html( $stavke_raw, $boja ) {
     return $html;
 }
 
+// ── Razrada po uslugama, sa količinama (zajednička za oba emaila) ─────────────
+
+function bk_email_razrada( $stavke_raw, $boja ) {
+    return '
+            <div style="margin-bottom:18px">
+                <div style="font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Razrada po uslugama</div>
+                <table style="width:100%;border-collapse:collapse;border:1px solid #eee">
+                    <thead><tr style="background:' . esc_attr($boja) . '">
+                        <th style="padding:8px 14px;text-align:left;color:#fff;font-size:12px">Usluga</th>
+                        <th style="padding:8px 14px;text-align:right;color:#fff;font-size:12px">Cena</th>
+                    </tr></thead>
+                    <tbody>' . bk_email_stavke_html( $stavke_raw, $boja ) . '</tbody>
+                </table>
+            </div>';
+}
+
 // ── Email korisniku ───────────────────────────────────────────────────────────
 
 function bk_build_email_korisnik( $podaci ) {
     $em        = bk_get_email();
     $boja      = $em['boja'];
     $site      = get_bloginfo( 'name' );
-    $stavke_tr = bk_email_stavke_html( $podaci['stavke'], $boja );
+    $razrada   = bk_email_razrada( $podaci['stavke'], $boja );
     $detalji   = bk_email_detalji( $podaci['usluge'], $podaci['povrsina'], $podaci['opstina'], $podaci['ugovor'], $podaci['hitnost'] );
 
     return '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
@@ -79,16 +95,7 @@ function bk_build_email_korisnik( $podaci ) {
                 <div style="font-size:11px;color:#888;margin-top:3px">bez PDV-a · okvirna cena</div>
             </div>
 
-            <div style="margin-bottom:18px">
-                <div style="font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Razrada po uslugama</div>
-                <table style="width:100%;border-collapse:collapse;border:1px solid #eee">
-                    <thead><tr style="background:' . esc_attr($boja) . '">
-                        <th style="padding:8px 14px;text-align:left;color:#fff;font-size:12px">Usluga</th>
-                        <th style="padding:8px 14px;text-align:right;color:#fff;font-size:12px">Cena</th>
-                    </tr></thead>
-                    <tbody>' . $stavke_tr . '</tbody>
-                </table>
-            </div>
+            ' . $razrada . '
 
             ' . $detalji . '
 
@@ -170,6 +177,7 @@ function bk_build_email_admin( $podaci, $prev_lead = null ) {
                 <div style="font-size:11px;color:#888;font-weight:700;text-transform:uppercase;margin-bottom:2px">Estimated value</div>
                 <div style="font-size:24px;font-weight:800;color:#2d6a2d">≈ ' . esc_html( $podaci['cena_str'] ) . '</div>
             </div>
+            ' . bk_email_razrada( $podaci['stavke'], '#2d6a2d' ) . '
             ' . $detalji . '
         </td></tr>
 
