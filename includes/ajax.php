@@ -81,7 +81,7 @@ function bk_ajax_posalji_email() {
             'email'        => $email,
             'telefon'      => $telefon,
             'usluge'       => $usluge,
-            'cena_rsd'     => intval( preg_replace( '/[^0-9]/', '', $cena_str ) ),
+            'cena_rsd'     => bk_cena_iz_teksta( $cena_str ),
             'opstina'      => $opstina,
             'povrsina'     => $povrsina,
             'ugovor'       => $ugovor,

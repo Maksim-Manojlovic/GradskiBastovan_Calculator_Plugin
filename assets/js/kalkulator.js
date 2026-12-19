@@ -872,7 +872,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return (
           s.naziv +
           (s.kolicina ? " (" + s.kolicina + ")" : "") +
-          ": " +
+          "|" +
           s.cena_str
         );
       })
@@ -883,12 +883,21 @@ document.addEventListener("DOMContentLoaded", function () {
       })
       .join(", ");
 
+    // Zbir samo stavki u m² — komadi i dužni metri nisu površina
+    var povrsina = stanje.usluge_lista.reduce(function (zbir, item) {
+      var ps = item.podusluga;
+      var uM2 =
+        (ps.tip_cene === "po_m2" || ps.tip_cene === "raspon_m2") &&
+        (ps.jedinica_label || "m²") === "m²";
+      return uM2 ? zbir + item.kolicina : zbir;
+    }, 0);
+
     posaljiEmail({
       email: email,
       telefon: telefon,
       usluge: uslugeNazivi,
       cena: fin.cena_str,
-      povrsina: stanje.kolicina || 0,
+      povrsina: Math.round(povrsina),
       opstina: stanje.opstina_naziv || "—",
       ugovor: stanje.ugovor_naziv,
       hitnost: stanje.hitnost_naziv,

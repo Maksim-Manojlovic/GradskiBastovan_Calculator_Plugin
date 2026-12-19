@@ -322,6 +322,21 @@ function bk_default_email() {
     );
 }
 
+// ── Cena ──────────────────────────────────────────────────────────────────────
+
+/**
+ * Vrednost leada iz prikazane cene. Za raspon vraća sredinu:
+ * "≈ 5.500 RSD" → 5500, "5.500 – 15.500+ RSD" → 10500.
+ */
+function bk_cena_iz_teksta( $cena_str ) {
+    $iznosi = array();
+    foreach ( explode( '–', $cena_str ) as $deo ) {
+        $cifre = preg_replace( '/[^0-9]/', '', $deo );
+        if ( $cifre !== '' ) $iznosi[] = (int) $cifre;
+    }
+    return $iznosi ? (int) round( array_sum( $iznosi ) / count( $iznosi ) ) : 0;
+}
+
 // ── Getteri ───────────────────────────────────────────────────────────────────
 
 function bk_get_usluge() {

@@ -16,7 +16,7 @@ function bk_email_detalji( $usluge, $povrsina, $opstina, $ugovor, $hitnost ) {
         </tr>
         <tr>
             <td style="padding:9px 14px;font-weight:600;color:#555">Površina</td>
-            <td style="padding:9px 14px">'     . esc_html( $povrsina ) . ' m²</td>
+            <td style="padding:9px 14px">'     . ( $povrsina > 0 ? esc_html( $povrsina ) . ' m²' : '—' ) . '</td>
         </tr>
         <tr style="background:#f5f5f5">
             <td style="padding:9px 14px;font-weight:600;color:#555">Opština</td>

@@ -160,7 +160,7 @@ function bk_page_leads() {
                         </td>
                         <td style="font-size:11px;max-width:150px;color:#555"><?php echo esc_html( $lead->usluge ); ?></td>
                         <td style="font-size:12px"><?php echo esc_html( $lead->opstina ); ?></td>
-                        <td style="white-space:nowrap;font-size:12px"><?php echo number_format( $lead->povrsina, 0, ',', '.' ); ?> m²</td>
+                        <td style="white-space:nowrap;font-size:12px"><?php echo $lead->povrsina > 0 ? number_format( $lead->povrsina, 0, ',', '.' ) . ' m²' : '—'; ?></td>
                         <td style="white-space:nowrap">
                             <strong><?php echo number_format( $lead->cena_rsd, 0, ',', '.' ); ?></strong>
                             <span style="font-size:10px;color:#aaa;display:block">RSD</span>

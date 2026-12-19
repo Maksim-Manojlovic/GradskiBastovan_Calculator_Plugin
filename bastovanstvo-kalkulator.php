@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bastovanstvo Kalkulator
  * Description: Kalkulator cena baštovanskih usluga za Beograd
- * Version:     9.1
+ * Version:     9.2
  * Author:      Maksim
  * Text Domain: bastovanstvo-kalkulator
  */
@@ -12,7 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 // ── Konstante ────────────────────────────────────────────────────────────────
-define( 'BK_VERSION',     '9.1' );
+define( 'BK_VERSION',     '9.2' );
 define( 'BK_DIR',         plugin_dir_path( __FILE__ ) );
 define( 'BK_URL',         plugin_dir_url( __FILE__ ) );
 
